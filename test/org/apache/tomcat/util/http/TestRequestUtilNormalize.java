@@ -62,6 +62,10 @@ public class TestRequestUtilNormalize {
         parameterSets.add(new String[] { "/a\u0000/b/./", null });
         parameterSets.add(new String[] { "\u0000/a/b/./", null });
         parameterSets.add(new String[] { "/a/b/./\u0000", null });
+        parameterSets.add(new String[] { "/a/b/../../c", "/c" });
+        parameterSets.add(new String[] { "/a/./b/../c/", "/a/c/" });
+        parameterSets.add(new String[] { "/a/b/c/../../..", "/" });
+        parameterSets.add(new String[] { "/a/b/c/../../../..", null });
 
         return parameterSets;
     }
